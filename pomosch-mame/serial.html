@@ -1,0 +1,332 @@
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Сказки-сериалы</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&family=Caveat:wght@700&display=swap">
+<style>
+:root{--bg:#FFF8EE;--bg2:#FDEBD8;--fg:#2B2A3A;--muted:#6A6478;--card:#fff;--line:#F0DFCB;
+ --coral:#F0694F;--coral-ink:#fff;--teal:#2F9C94;--sun:#F6C445;--lilac:#8F6FD2;
+ --t1:#FCDCD6;--t2:#FDE4C8;--t3:#D6F0E5;--t4:#E7DCF8;--t5:#FFF0B8;--t6:#D9E8FB;
+ --hue:#8FA8F2;--hue-ink:#0F1A44;--f-head:'Nunito',system-ui,sans-serif;--f-body:'Nunito',system-ui,sans-serif;--f-hand:'Caveat','Nunito',cursive}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1F1B2E;--bg2:#2A2540;--fg:#F6F1EA;--muted:#B9B2C8;--card:#2B2640;--line:#3E3860;--teal:#5CC9BF;
+ --t1:#4A2E3B;--t2:#4A3A2C;--t3:#2B4540;--t4:#3A2F5C;--t5:#4A4228;--t6:#2B3B58;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1F1B2E;--bg2:#2A2540;--fg:#F6F1EA;--muted:#B9B2C8;--card:#2B2640;--line:#3E3860;--teal:#5CC9BF;
+ --t1:#4A2E3B;--t2:#4A3A2C;--t3:#2B4540;--t4:#3A2F5C;--t5:#4A4228;--t6:#2B3B58;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:18px;line-height:1.6;padding-block:0;
+ padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-head);line-height:1.12;text-wrap:balance;margin:0;font-weight:900}
+h2{font-size:clamp(1.7rem,4.8vw,2.6rem)}h3{font-size:1.2rem}p{margin:0}
+.wrap{max-width:1040px;margin-inline:auto}
+section{padding-block:clamp(36px,6vw,72px)}
+.full{margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.alt{background:var(--bg2)}
+.hl{color:var(--coral)}
+.hand{font-family:var(--f-hand);font-weight:700;font-size:1.5rem;color:var(--teal)}
+/* hero */
+.hero{position:relative;overflow:hidden;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 20px);padding-bottom:56px}
+.hero::before{content:"";position:absolute;right:4%;top:14%;width:min(40%,430px);aspect-ratio:1;background:var(--hue);opacity:.55;border-radius:58% 42% 55% 45%/48% 58% 42% 52%;z-index:0}
+.hero::after{content:"";position:absolute;left:-90px;bottom:-70px;width:220px;height:220px;background:var(--coral);opacity:.18;border-radius:50%}
+.hero .wrap{position:relative;z-index:1}
+.pagename{font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--coral);font-weight:900;margin-bottom:26px;display:flex;align-items:center;gap:10px}
+.pagename i{display:inline-block;width:26px;height:14px;border-radius:14px 14px 0 0;border:4px solid var(--coral);border-bottom:0;box-shadow:inset 0 0 0 4px var(--sun)}
+.hero .wrap>.cols{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.hero h1{font-size:clamp(2.1rem,5.6vw,3.5rem);margin-bottom:16px}
+.lead{font-size:1.15rem;color:var(--muted);max-width:36ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-block;background:var(--coral);color:var(--coral-ink);font:900 1rem var(--f-body);border:2px solid var(--coral);cursor:pointer;text-decoration:none;padding:13px 26px;border-radius:999px;box-shadow:0 6px 0 #C94E37}
+.btn.ghost{background:transparent;color:var(--coral);box-shadow:none}
+.btn.buy{background:linear-gradient(135deg,#2F9C94,#4DB8A8);border-color:#2F9C94;color:#fff;box-shadow:0 6px 0 #1E746E;font-size:1.1rem;padding:14px 34px}
+.bundle .btn.buy{background:#F6C445;border-color:#F6C445;color:#3A2A00;box-shadow:0 6px 0 #C79A1E}
+.btns.mid{justify-content:center;margin-top:30px}
+.card .btn.buy{text-align:center}
+.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){.btn{transition:transform .15s}.btn:hover{transform:translateY(-2px)}}
+.doodle{position:absolute;z-index:1;pointer-events:none}
+.ph{position:relative;aspect-ratio:210/297;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--hue) 70%,#fff),color-mix(in srgb,var(--hue) 40%,var(--bg)));
+ display:grid;place-items:center;text-align:center;color:var(--fg);padding:16px;font-size:.9rem;font-weight:700}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph small{display:block;opacity:.7;margin-top:4px;font-weight:600}
+.herocover{max-width:340px;justify-self:center;width:100%;transform:rotate(3deg);box-shadow:0 18px 34px #4a2c1f40;border:6px solid #fff;border-radius:18px}
+.fan{position:relative;width:100%;aspect-ratio:1/0.95;max-width:420px;justify-self:center}
+.fan img{position:absolute;width:50%;aspect-ratio:210/297;object-fit:cover;border-radius:8px;box-shadow:0 14px 26px #4a2c1f55;border:4px solid #fff;bottom:0}
+.fan img:nth-child(1){left:0;transform:rotate(-9deg);bottom:4%}
+.fan img:nth-child(2){left:25%;z-index:2;bottom:0}
+.fan img:nth-child(3){right:0;transform:rotate(9deg);bottom:4%}
+.fan.f2 img{width:52%}.fan.f2 img:nth-child(1){left:4%;transform:rotate(-5deg);bottom:2%}.fan.f2 img:nth-child(2){left:auto;right:4%;transform:rotate(5deg);bottom:2%}
+.fanbox{background:color-mix(in srgb,var(--h) 55%,var(--card));border-radius:22px;padding:14px}
+.fanbox .ph{aspect-ratio:4/3}.giftbox{padding:20px;display:grid;place-items:center}.giftbox img{width:100%;height:auto;max-height:380px;object-fit:contain}
+.heroart{width:100%;max-width:480px;height:auto;justify-self:center;filter:drop-shadow(0 14px 18px #4a2c1f33)}
+.card .fan{aspect-ratio:4/3;max-width:none}
+.card .fan img{width:36%;border-width:3px}
+.card .fan img:nth-child(2){left:32%;bottom:16%}.card .fan img:nth-child(1),.card .fan img:nth-child(3){bottom:19%}.card .fan.f2 img:nth-child(n){bottom:10%}.card .fan.f2 img{width:42%}.card .fan.f2 img:nth-child(2){left:auto}
+.eyebrow{font-family:var(--f-hand);font-size:1.6rem;font-weight:700;color:var(--teal);line-height:1}
+.sub{color:var(--muted);max-width:62ch;margin-top:12px}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:28px}
+.quote{border-radius:26px 26px 26px 6px;padding:22px;font-weight:700;font-size:1.05rem;line-height:1.45;min-width:0}
+.quote:nth-child(5n+1){background:var(--t1)}.quote:nth-child(5n+2){background:var(--t2)}.quote:nth-child(5n+3){background:var(--t3)}.quote:nth-child(5n+4){background:var(--t4)}.quote:nth-child(5n+5){background:var(--t5)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}@media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}@media (max-width:560px){.grid{grid-template-columns:1fr}}
+.card{border-radius:28px;padding:18px;min-width:0;display:flex;flex-direction:column;gap:10px;background:var(--t2)}
+.card:nth-child(6n+1){background:var(--t1)}.card:nth-child(6n+2){background:var(--t2)}.card:nth-child(6n+3){background:var(--t3)}.card:nth-child(6n+4){background:var(--t4)}.card:nth-child(6n+5){background:var(--t5)}.card:nth-child(6n+6){background:var(--t6)}
+.card .ph{aspect-ratio:4/3;border-radius:20px}
+.card h3{font-size:1.15rem}.card ul{margin:0;padding-left:1.1em;color:var(--muted);font-size:.95rem}
+.card .res{font-size:.92rem;font-weight:800}
+.card .grow{flex:1}
+.card.me{outline:4px solid var(--coral);outline-offset:2px}
+.price-row{display:flex;gap:8px;align-items:baseline;font-weight:900;font-size:1.2rem}
+.steps{list-style:none;padding:0;margin:24px 0 0;max-width:680px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:46px 1fr;gap:14px;padding:12px 0;align-items:center;font-weight:700}
+.steps li::before{content:counter(s);width:46px;height:46px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font:900 1.2rem var(--f-head)}
+.two,.three{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}.three{grid-template-columns:repeat(3,1fr)}.gift{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.chip{display:inline-block;padding:8px 18px;border-radius:999px;background:var(--t3);font-weight:800;font-size:.98rem;margin:4px 6px 4px 0}
+.box{border-radius:26px;padding:22px;min-width:0;background:var(--card);border:2px solid var(--line)}
+.box:nth-child(1){background:var(--t3);border-color:transparent}.box:nth-child(2){background:var(--t4);border-color:transparent}.box:nth-child(3){background:var(--t5);border-color:transparent}
+.note{background:var(--t5);border-radius:20px;padding:16px 20px;margin-top:20px;font-weight:700}
+/* фиолетовая полоса */
+.band{background:var(--lilac);color:#fff;border-radius:44px;padding:clamp(22px,4vw,36px);margin-block:8px}
+.band .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;text-align:center}
+.band b{display:block;font-size:1.05rem}.band span{font-size:.9rem;opacity:.9}
+/* набор */
+.bundle{background:var(--lilac);color:#fff;border-radius:36px;padding:clamp(22px,4vw,44px)}
+.bcols{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}.names{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:16px 0}.nm{background:#fff;color:#3b2a6b;font-weight:800;font-size:.88rem;padding:6px 12px;border-radius:999px}.arrow{opacity:.8}.basket{display:grid;place-items:center}.basket img{width:100%;max-width:340px;height:auto}
+.cart{list-style:none;margin:20px 0;padding:0;display:grid;gap:0}
+.cart li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:2px dashed #ffffff55;font-weight:700}
+.cart .pp{white-space:nowrap;opacity:.9}
+.priceline{display:flex;flex-wrap:wrap;gap:14px;align-items:baseline;margin:10px 0 4px}
+.old{font-size:1.5rem;opacity:.8;text-decoration:line-through}
+.new{font:900 clamp(2.8rem,8vw,4.2rem)/1 var(--f-head);color:var(--sun)}
+.fine{font-size:.88rem;color:var(--muted)}.bundle .fine{color:#fff;opacity:.85}
+.bundle .eyebrow{color:var(--sun)}
+.bundle .btn{background:var(--sun);color:#3A2A00;border-color:var(--sun);box-shadow:0 6px 0 #C79A1F}
+/* автор */
+.author{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center}
+.avatar{width:150px;aspect-ratio:1;border-radius:58% 42% 55% 45%/50% 55% 45% 50%;overflow:hidden;background:var(--t4);display:grid;place-items:center;font:900 3rem var(--f-head);color:var(--lilac)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.icons{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:16px}
+.icons a{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--fg);font-weight:800;font-size:.95rem}.icons svg{width:36px;height:36px;display:block;flex:none}
+details{border-top:2px solid var(--line);padding:14px 0}details:last-of-type{border-bottom:2px solid var(--line)}
+summary{cursor:pointer;font-weight:900}details p{color:var(--muted);margin-top:8px;max-width:62ch}
+footer{padding-block:28px;color:var(--muted);font-size:.88rem;line-height:1.7}footer a{color:inherit}
+/* окна */
+dialog{border:0;border-radius:28px;padding:0;background:var(--bg);color:var(--fg);width:min(640px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto}
+dialog::backdrop{background:#2b1a2ecc}
+.dlg{padding:clamp(18px,4vw,32px);position:relative}
+.x{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;border:0;background:var(--t1);color:var(--fg);font-size:1.3rem;cursor:pointer}
+.dlg ul{padding-left:1.2em;margin:14px 0}.dlg li{margin:6px 0}
+.viewer{width:min(520px,calc(100vw - 24px))}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 44px 14px 0}
+.tab{border:0;background:var(--t2);color:var(--fg);padding:8px 16px;border-radius:999px;cursor:pointer;font:800 .92rem var(--f-body)}
+.tab[aria-selected="true"]{background:var(--coral);color:#fff}
+.stage{position:relative;aspect-ratio:210/297;border-radius:16px;overflow:hidden;background:var(--bg2);max-height:62vh;margin-inline:auto}
+.stage .ph{position:absolute;inset:0;object-fit:contain;border-radius:0;aspect-ratio:auto;transition:opacity .5s,transform .5s;opacity:0;transform:translateX(24px)}
+.stage .ph.on{opacity:1;transform:none}
+.ctrl{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:12px}
+.ctrl button{border:0;background:var(--t3);color:var(--fg);border-radius:999px;padding:9px 18px;cursor:pointer;font:800 .92rem var(--f-body)}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:10px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--coral)}
+@media (max-width:760px){.hero .wrap>.cols,.two,.three,.gift,.bcols,.author{grid-template-columns:1fr}.avatar{width:110px}body{font-size:17px}.herocover{max-width:240px}.hero::before{width:min(78%,340px);right:6%;top:auto;bottom:6%}}
+.exsec .tabs{margin:14px 0}
+.car{position:relative;margin-top:14px}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 2px 18px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;cursor:grab}
+.track.drag{scroll-snap-type:none;scroll-behavior:auto;cursor:grabbing}
+.slide{flex:0 0 calc((100% - 32px)/3);scroll-snap-align:start;border-radius:18px;overflow:hidden;background:var(--card);box-shadow:0 12px 26px #4a2c1f30;border:4px solid #fff;user-select:none}
+.slide img{display:block;width:100%;height:auto;cursor:zoom-in;-webkit-user-drag:none}
+.slide.ph{aspect-ratio:3/4;display:grid;place-items:center;font-weight:800;color:var(--muted)}
+.arr{position:absolute;top:calc(50% - 30px);width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--coral);font:900 1.9rem/1 var(--f-body);box-shadow:0 6px 16px #4a2c1f44;cursor:pointer;z-index:2;padding:0 0 4px}
+.arr.l{left:-14px}.arr.r{right:-14px}
+.lbx{width:min(760px,calc(100vw - 16px))}.lbx img{display:block;width:100%;height:auto;border-radius:16px;max-height:calc(100vh - 60px);object-fit:contain}
+@media (max-width:760px){.slide{flex-basis:72%}.arr{display:none}}
+@media (prefers-reduced-motion:reduce){.stage .ph{transition:none}}
+</style>
+
+<header class="hero full">
+ <svg class="doodle" style="right:6%;top:18px;width:70px" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="15" fill="#F6C445"/><g stroke="#F6C445" stroke-width="5" stroke-linecap="round"><path d="M40 6v10M40 64v10M6 40h10M64 40h10M16 16l7 7M57 57l7 7M64 16l-7 7M23 57l-7 7"/></g></svg>
+ <svg class="doodle" style="left:46%;bottom:16px;width:90px" viewBox="0 0 90 30" aria-hidden="true"><path d="M4 18c10-14 16 14 26 0s16 14 26 0 16 14 26 0" fill="none" stroke="#2F9C94" stroke-width="5" stroke-linecap="round"/></svg>
+ <div class="wrap">
+ <div class="pagename"><i></i>ИИ-ассистент по сказкам-сериалам</div>
+ <div class="cols">
+  <div>
+   <h1>Вместе с ребёнком вы придумываете сказку-сериал: серия за серией про <span class="hl">одного героя</span></h1>
+   <p class="lead">Сериал из 3 или 5 серий. Каждая серия это отдельная книжка на 10 страниц, а следующая выходит, когда вы напишете «дальше».</p>
+   <div class="btns"><a class="btn buy" href="https://payform.ru/3jdaOQK/" target="_blank" rel="noopener">Купить за 990 ₽</a></div>
+  </div>
+  <img class="heroart" src="art/sofa.webp" alt="">
+ </div>
+</div></header>
+
+<main class="wrap">
+<section id="examples" class="exsec">
+ <h2>Примеры</h2><p class="sub">Листайте: так выглядит готовый результат. Нажмите на страницу, чтобы открыть крупнее.</p>
+ <div class="tabs" id="ex-tabs"></div>
+ <div class="car"><button class="arr l" id="ex-prev" aria-label="Назад">‹</button><div class="track" id="track"></div><button class="arr r" id="ex-next" aria-label="Вперёд">›</button></div>
+
+</section>
+<section><div class="eyebrow">Знакомо?</div><h2 style="margin-top:8px">Что говорят мамы</h2><div class="quotes"><div class="quote">«Прочитали сказку, а завтра опять просит новую».</div><div class="quote">«Хочется, чтобы у ребёнка был свой герой, к которому он возвращается».</div><div class="quote">«Нет сил каждый вечер придумывать продолжение».</div></div></section>
+</main>
+
+<div class="full alt"><div class="wrap"><section>
+ <h2>Как это работает</h2>
+ <p class="sub">Вы получаете ИИ-ассистента вместе с обучением: инструкция покажет, как им пользоваться. Отправляете файл в чат с ИИ и отвечаете на вопросы. Придумывать запросы не нужно.</p>
+ <ol class="steps"><li><span>Отвечаете на вопросы про ребёнка</span></li><li><span>Выбираете 3 или 5 серий</span></li><li><span>Получаете первую серию в PDF</span></li><li><span>Пишете «дальше» и получаете следующую</span></li></ol>
+</section></div></div>
+
+<main class="wrap">
+<section style="padding-block:clamp(24px,4vw,48px) 0"><div class="band"><div class="feat">
+ <div><b>Любой язык</b><span>картинки подстраиваются</span></div>
+ <div><b>Любой стиль</b><span>Дисней, аниме, акварель</span></div>
+ <div><b>Любое количество</b><span>хоть каждый день*</span></div>
+ <div><b>Готовый PDF</b><span>читать с телефона или печатать</span></div>
+</div></div></section>
+<section>
+ <h2>На любом языке, в любом стиле и сколько хотите</h2>
+ <div class="three">
+  <div class="box"><h3>Язык</h3><p class="sub">Сказки-сериалы делаются на любом языке, и картинки подстраиваются под него. На якутском это якутская природа, орнаменты и национальная одежда.</p></div>
+  <div class="box"><h3>Стиль картинок</h3><p class="sub">Любой: Дисней, Пиксар, мягкое аниме, цветные карандаши, акварель, пластилин и другие.</p></div>
+  <div class="box"><h3>Сколько хотите</h3><p class="sub">Делайте столько сказок-сериалов, сколько захочется, хоть каждый день.*</p><p class="fine" style="margin-top:8px">* Возможно с платной подпиской на ChatGPT или Gemini.</p></div>
+ </div>
+</section>
+
+<section>
+ <div class="gift">
+  <div class="fanbox giftbox" style="--h:#8FA8F2"><img src="art/serialgift.webp" alt=""></div>
+  <div><div class="eyebrow">В подарок</div><h2 style="margin-top:6px">Подарок для любителей историй</h2><p class="sub">Сказка-сериал про ребёнка вашей подруги или племянника. Каждая новая серия как ещё один подарок.</p></div>
+ </div>
+</section>
+
+<div class="btns mid" style="margin-block:0 8px"><a class="btn buy" href="https://payform.ru/3jdaOQK/" target="_blank" rel="noopener">Купить за 990 ₽</a></div>
+<section id="all">
+ <h2>Все ИИ-ассистенты «Помощь маме»</h2>
+ <p class="sub">Нажмите «Узнать подробнее», чтобы увидеть, что умеет каждый.</p>
+ <div class="grid"><article class="card me">
+ <div class="fanbox" style="--h:#8FA8F2"><div class="fan f3"><img src="img/ser-1.jpg" alt="Страница из примера"><img src="img/ser-2.jpg" alt="Страница из примера"><img src="img/ser-3.jpg" alt="Страница из примера"></div></div>
+ <h3>Сказки-сериалы</h3>
+ <ul><li>3 или 5 серий, по 10 страниц</li><li>Один герой, спутник и мир во всех сериях</li><li>Каждая серия заканчивается на самом интересном</li></ul>
+ <p class="res">Результат: Серия книжек-PDF, которые ждёшь каждый вечер.</p>
+ <div class="grow"></div>
+ <div class="price-row"><span>990 ₽</span></div>
+ <a class="btn buy" style="text-align:center" href="https://payform.ru/3jdaOQK/" target="_blank" rel="noopener">Купить за 990 ₽</a>
+ 
+</article><article class="card">
+ <div class="fanbox" style="--h:#F2B84B"><div class="fan f3"><img src="img/s8g-03.jpg" alt="Страница из примера"><img src="img/cov_s2-1.jpg" alt="Страница из примера"><img src="img/s8b-04.jpg" alt="Страница из примера"></div></div>
+ <h3>Сказки на ночь</h3>
+ <ul><li>Книжка на 10–15 страниц с картинками</li><li>Ребёнок и его питомец или друг внутри сюжета</li><li>Любой язык и любой стиль картинок</li></ul>
+ <p class="res">Результат: Готовая PDF-сказка, которую можно читать с телефона или распечатать.</p>
+ <div class="grow"></div>
+ <div class="price-row"><span>990 ₽</span></div>
+ 
+ <a class="btn ghost" style="text-align:center" href="skazki.html">Узнать подробнее</a>
+</article><article class="card">
+ <div class="fanbox" style="--h:#7BD1B5"><div class="fan f3"><img src="img/rk-1.jpg" alt="Страница из примера"><img src="img/rk-3.jpg" alt="Страница из примера"><img src="img/rk-6.jpg" alt="Страница из примера"></div></div>
+ <h3>Раскраски</h3>
+ <ul><li>Ребёнок в главной роли по его фото</li><li>Любая тема: лето, зима, день рождения, динозавры</li><li>Можно добавить питомца или родных</li></ul>
+ <p class="res">Результат: Книга-раскраска в PDF, готовая к печати.</p>
+ <div class="grow"></div>
+ <div class="price-row"><span>990 ₽</span></div>
+ 
+ <a class="btn ghost" style="text-align:center" href="raskraska.html">Узнать подробнее</a>
+</article><article class="card">
+ <div class="fanbox" style="--h:#E88C8C"><div class="fan f2"><img src="img/ded-1.jpg" alt="Страница из примера"><img src="img/ded-2.jpg" alt="Страница из примера"></div></div>
+ <h3>Письмо и грамота от Деда Мороза</h3>
+ <ul><li>Письмо от Деда Мороза, Санта-Клауса или Чысхаана, с добрыми делами и мечтой ребёнка</li><li>Грамота с иллюстрацией по фото</li><li>Мягкий совет в конце письма</li></ul>
+ <p class="res">Результат: Готовое письмо и грамота в виде картинок.</p>
+ <div class="grow"></div>
+ <div class="price-row"><span>990 ₽</span></div>
+ 
+ <a class="btn ghost" style="text-align:center" href="ded-moroz.html">Узнать подробнее</a>
+</article><article class="card">
+ <div class="fanbox" style="--h:#E8B26A"><div class="fan f3"><img src="img/kal-03.jpg" alt="Страница из примера"><img src="img/kal-01.jpg" alt="Страница из примера"><img src="img/kal-07.jpg" alt="Страница из примера"></div></div>
+ <h3>Семейные календари</h3>
+ <ul><li>12 разных иллюстраций по вашим фото</li><li>Сверху картинка, внизу сетка месяца</li><li>Для себя или в подарок</li></ul>
+ <p class="res">Результат: Настенный календарь в PDF, готовый к печати.</p>
+ <div class="grow"></div>
+ <div class="price-row"><span>990 ₽</span></div>
+ 
+ <a class="btn ghost" style="text-align:center" href="kalendar.html">Узнать подробнее</a>
+</article><article class="card">
+ <div class="fanbox" style="--h:#C9A0F0"><div class="fan f2"><img src="img/otk-1.jpg" alt="Страница из примера"><img src="img/otk-2.jpg" alt="Страница из примера"></div></div>
+ <h3>Открытки-поздравления</h3>
+ <ul><li>Люди на открытке по их фотографиям</li><li>Любой повод: день рождения, 8 Марта, 23 Февраля, Новый год</li><li>Тёплый текст поздравления</li></ul>
+ <p class="res">Результат: Готовая открытка в виде картинки.</p>
+ <div class="grow"></div>
+ <div class="price-row"><span>990 ₽</span></div>
+ 
+ <a class="btn ghost" style="text-align:center" href="otkrytka.html">Узнать подробнее</a>
+</article></div>
+</section>
+
+
+</main>
+
+<div class="full"><div class="wrap"><section id="set">
+ <div class="bundle">
+  <div class="bcols">
+   <div>
+    <div class="eyebrow">Весь набор</div>
+    <h2 style="margin-top:8px">Все 6 ИИ-ассистентов вместе</h2>
+    <div class="names"><span class="nm">Сказки на ночь</span><span class="arrow">→</span><span class="nm">Сказки-сериалы</span><span class="arrow">→</span><span class="nm">Раскраски</span><span class="arrow">→</span><span class="nm">Письмо и грамота от Деда Мороза</span><span class="arrow">→</span><span class="nm">Семейные календари</span><span class="arrow">→</span><span class="nm">Открытки-поздравления</span></div>
+    <div class="priceline"><span class="old">5 940 ₽</span><span class="new">2 490 ₽</span></div>
+    <p class="fine">Доступ придёт на вашу почту.</p>
+    <div class="btns"><a class="btn buy" href="https://payform.ru/jmdaOZj/" target="_blank" rel="noopener">Купить набор за 2 490 ₽</a></div>
+   </div>
+   <div class="basket"><img src="art/basket.webp" alt="Корзинка со всеми ИИ-ассистентами"></div>
+  </div>
+ </div>
+</section></div></div>
+
+<main class="wrap">
+<section id="chats">
+ <h2>В каком чате работает</h2>
+ <p class="sub">ИИ-ассистенты работают в этих чатах:</p>
+ <div style="margin-top:12px"><span class="chip">ChatGPT</span><span class="chip">Gemini</span></div>
+ <div class="note">Бесплатные версии ChatGPT и Gemini тоже можно использовать и посмотреть, как всё работает, но всё упрётся в лимиты бесплатного тарифа. Если захочется делать больше, понадобится платная подписка. Я подскажу, где выгодно её купить.</div>
+</section>
+<section id="faq">
+ <h2>Частые вопросы</h2>
+ <div style="margin-top:20px">
+  <details><summary>Нужна ли платная подписка?</summary><p>Для начала хватит бесплатной версии ChatGPT или Gemini. Но лимит бесплатной версии может закончиться раньше, чем соберётся PDF. С платной подпиской можно делать столько, сколько захочется. Я подскажу, где выгодно её купить.</p></details>
+  <details><summary>Пишет ли нейросеть без ошибок?</summary><p>Вы сами проверяете текст и можете подкорректировать его до сборки PDF: ИИ-ассистент спрашивает про правки. На редком языке, например на якутском, проверьте слова особенно внимательно.</p></details>
+  <details><summary>Сколько времени это занимает?</summary><p>От 2 до 5 минут. Я проверяла.</p></details>
+  <details><summary>Как я получу ИИ-ассистента?</summary><p>После оплаты вам придёт ссылка с доступом в телеграм-канал. Там лежат обучающая инструкция, как пользоваться ИИ-ассистентом, и сам файл ИИ-ассистента.</p></details>
+  <details><summary>Можно распечатать результат?</summary><p>Да. Результат приходит в виде PDF или картинок хорошего качества. Их можно читать с телефона, отправлять в мессенджере или печатать.</p></details>
+  <details><summary>Что с фотографиями детей?</summary><p>Передавать фотографии своих детей никому не нужно. Вы всё делаете сами, и всё остаётся в вашем чате с искусственным интеллектом.</p></details>
+  <details><summary>Как открыть ChatGPT или Gemini из России?</summary><p>Подробности будут в видеоинструкции.</p></details>
+ </div>
+</section>
+</main>
+
+<div class="full alt"><div class="wrap"><section>
+ <div class="author">
+  <div class="avatar"><img src="art/author.webp" alt="Мария Андреева"></div>
+  <div>
+   <div class="eyebrow">Автор</div>
+   <h2 style="margin-top:6px">Мария Андреева</h2>
+   <p class="sub">Бывший учитель математики и информатики, маркетолог, продюсер онлайн-продуктов и эксперт по искусственному интеллекту. Собрала ИИ-ассистентов «Помощь маме»: они задают вопросы о ребёнке, а из ваших ответов делают готовые сказки, раскраски, календари и открытки.</p>
+   <div class="icons"><a href="https://www.instagram.com/marya_andreeva_/" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 48 48"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".3" stop-color="#FA7E1E"/><stop offset=".55" stop-color="#D62976"/><stop offset=".8" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="url(#ig)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="24" r="6" fill="none" stroke="#fff" stroke-width="3"/><circle cx="32" cy="16" r="2" fill="#fff"/></svg><span>Instagram</span></a><a href="https://t.me/mdandreeva" aria-label="Telegram" title="Telegram" target="_blank" rel="noopener"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#27A7E7"/><path fill="#fff" d="M10.5 23.4 35.7 13.7c1.2-.4 2.2.3 1.8 2l-4.3 20.2c-.3 1.4-1.2 1.8-2.4 1.1l-6.6-4.9-3.2 3.1c-.4.4-.7.7-1.3.7l.5-6.7 12.2-11c.5-.5-.1-.7-.8-.3L14.6 27.6l-6.500-2c-1.400-.4-1.400-1.400.4-2.200z"/></svg><span>Telegram-канал</span></a><a href="https://wa.me/79923349020" aria-label="WhatsApp" title="WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#25D366"/><path fill="none" stroke="#fff" stroke-width="3" d="M13.500 35l1.700-6.200A11 11 0 1 1 19.800 33.200z"/><path fill="#fff" d="M19.500 17.500c-.4 0-.9.300-1.200.8-.6.900-.6 2.100.2 3.500 1.200 2 2.800 3.500 4.800 4.500 1.800.9 2.900.6 3.600.1.600-.4 1-1.200.7-1.600l-.5-.5-1.700-.8c-.4-.2-.7 0-.9.200l-.6.700c-.3.300-.5.300-.9.100-1.200-.6-2.200-1.500-2.800-2.700-.2-.4-.1-.6.200-.9l.5-.6c.2-.3.300-.5.100-.8l-.8-1.800c-.1-.4-.5-.6-.7-.6z"/></svg><span>Написать в WhatsApp</span></a><a href="mailto:mdandreeva@mail.ru" aria-label="Почта" title="Почта"  rel="noopener"><svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#168DE2"/><rect x="10" y="14" width="28" height="20" rx="3" fill="#fff"/><path d="M11 16l13 10 13-10" fill="none" stroke="#168DE2" stroke-width="3"/></svg><span>Написать на почту</span></a></div>
+  </div>
+ </div>
+</section></div></div>
+
+<footer class="wrap"><p>Андреева Мария Дмитриевна, индивидуальный предприниматель</p><p>ИНН: 143000978153 · ОГРНИП: 320144700041110</p><p>Эл. почта: <a href="mailto:mdandreeva@mail.ru">mdandreeva@mail.ru</a> · Телефон: +7 992 334-90-20</p><p style="margin-top:8px">Вместе с каждым ИИ-ассистентом вы получаете обучение: инструкцию, как им пользоваться.</p><p style="margin-top:8px"><a href="https://mdandreeva1985.github.io/oferta.html">Публичная оферта</a> · <a href="https://mdandreeva1985.github.io/maria-andreeva/politika.html">Политика конфиденциальности</a></p><p style="margin-top:8px">© 2026 «Помощь маме». ИП Андреева Мария Дмитриевна.</p></footer>
+
+
+
+<dialog id="lb" class="lbx"><div class="dlg" style="padding:12px"><button class="x" data-close aria-label="Закрыть">×</button><img id="lb-img" alt=""></dialog>
+
+<script>
+const D={"skazki": {"real": true, "title": "Сказки на ночь", "benefits": ["Не нужно придумывать запросы: ИИ-ассистент сам спрашивает имя, возраст, характер, тему и стиль", "Можно добавить героя: питомца, маму, папу, друга", "Перед сборкой вы можете поправить текст", "Сказка про сегодняшний день или про ситуацию: садик, переезд, первый зуб, младший в семье", "Столько сказок, сколько хотите, на разные темы"], "examples": [{"name": "Для 2 лет", "pages": ["img/s2-1.jpg", "img/s2-2.jpg", "img/s2-3.jpg", "img/s2-4.jpg", "img/s2-5.jpg", "img/s2-6.jpg"]}, {"name": "Для 8 лет, девочка", "pages": ["img/s8g-01.jpg", "img/s8g-02.jpg", "img/s8g-03.jpg", "img/s8g-04.jpg", "img/s8g-05.jpg", "img/s8g-06.jpg", "img/s8g-07.jpg", "img/s8g-08.jpg", "img/s8g-09.jpg", "img/s8g-10.jpg"]}, {"name": "Для 8 лет, мальчик", "pages": ["img/s8b-01.jpg", "img/s8b-02.jpg", "img/s8b-03.jpg", "img/s8b-04.jpg", "img/s8b-05.jpg", "img/s8b-06.jpg", "img/s8b-07.jpg", "img/s8b-08.jpg", "img/s8b-09.jpg", "img/s8b-10.jpg"]}]}, "serial": {"real": true, "title": "Сказки-сериалы", "benefits": ["Сюжет подстраивается под характер ребёнка", "Герой, спутник и мир остаются теми же во всех сериях", "Серии выходят по вашей команде «дальше», вы сами выбираете темп", "Картинки по фотографии ребёнка", "Любой язык и стиль"], "examples": [{"name": "Сказка-сериал, 3 серии", "pages": ["img/ser-1.jpg", "img/ser-2.jpg", "img/ser-3.jpg"]}]}, "raskraska": {"real": true, "title": "Раскраски", "benefits": ["Всего несколько вопросов: имя, возраст, фото, тема", "Можно добавить питомца или родных на страницы", "Линии подходят для печати на обычном принтере", "Любой язык надписей и стиль рисунка", "Новую раскраску можно сделать за один вечер"], "examples": [{"name": "Раскраска", "pages": ["img/rk-1.jpg", "img/rk-2.jpg", "img/rk-3.jpg", "img/rk-4.jpg", "img/rk-5.jpg", "img/rk-6.jpg", "img/rk-7.jpg", "img/rk-8.jpg", "img/rk-9.jpg"]}]}, "ded": {"real": true, "title": "Письмо и грамота от Деда Мороза", "benefits": ["Вы выбираете, от кого письмо: Дед Мороз, Санта-Клаус, Чысхаан или другой герой", "Учитывает добрые дела, успехи и мечту ребёнка", "Иллюстрация по фотографии ребёнка", "Любой язык и любой стиль картинок", "Можно сделать несколько писем для разных детей"], "examples": [{"name": "Письмо и грамота", "pages": ["img/ded-1.jpg", "img/ded-2.jpg"]}]}, "kalendar": {"real": true, "title": "Семейные календари", "benefits": ["Ребёнок или вся семья в сценах каждого месяца", "Любой год и любой язык календаря", "Любой стиль картинок", "Название календаря вы придумываете сами", "Хороший подарок бабушкам и родным"], "examples": [{"name": "Календарь 2027", "pages": ["img/kal-01.jpg", "img/kal-02.jpg", "img/kal-03.jpg", "img/kal-04.jpg", "img/kal-05.jpg", "img/kal-06.jpg", "img/kal-07.jpg", "img/kal-08.jpg", "img/kal-09.jpg", "img/kal-10.jpg", "img/kal-11.jpg", "img/kal-12.jpg", "img/kal-13.jpg"]}]}, "otkrytka": {"real": true, "title": "Открытки-поздравления", "benefits": ["Несколько коротких вопросов: для кого, повод, фото", "Люди на открытке нарисованы по их фотографиям", "Любой повод и любой язык", "Любой стиль картинок", "Хороший подарок, когда нет времени искать открытку в магазине"], "examples": [{"name": "Открытки", "pages": ["img/otk-1.jpg", "img/otk-2.jpg"]}]}};const PKEY="serial";
+const $=s=>document.querySelector(s);
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+const track=$('#track');
+if(track){
+ const ex=D[PKEY].examples;let cur=0;
+ const tabs=$('#ex-tabs');
+ function fill(){track.innerHTML='';ex[cur].pages.forEach((src,i)=>{const s=document.createElement('div');s.className='slide';if(src){const im=document.createElement('img');im.src=src;im.loading='lazy';im.alt=ex[cur].name+', страница '+(i+1);im.onclick=()=>{if(drag)return;$('#lb-img').src=src;$('#lb').showModal()};s.appendChild(im)}else{s.className+=' ph';s.textContent='Страница '+(i+1)}track.appendChild(s)});track.scrollLeft=0;[...tabs.children].forEach((b,i)=>b.setAttribute('aria-selected',i===cur))}
+ ex.forEach((e,i)=>{const b=document.createElement('button');b.className='tab';b.textContent=e.name;b.onclick=()=>{cur=i;fill()};tabs.appendChild(b)});
+ tabs.style.display=ex.length>1?'flex':'none';fill();
+ const by=()=>Math.max(track.clientWidth*.8,200);
+ $('#ex-prev').onclick=()=>track.scrollBy({left:-by(),behavior:'smooth'});$('#ex-next').onclick=()=>track.scrollBy({left:by(),behavior:'smooth'});
+ let down=false,sx=0,sl=0,drag=false;
+ track.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;drag=false;sx=e.clientX;sl=track.scrollLeft});
+ window.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;if(Math.abs(dx)>5){drag=true;track.classList.add('drag');track.scrollLeft=sl-dx}});
+ window.addEventListener('pointerup',()=>{down=false;track.classList.remove('drag');setTimeout(()=>drag=false,0)});
+}
+</script>
