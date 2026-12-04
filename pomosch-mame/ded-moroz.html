@@ -152,6 +152,17 @@ dialog::backdrop{background:#2b1a2ecc}
 ul.chk{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
 ul.chk li{display:flex;gap:10px;font-size:.98rem}ul.chk li::before{content:"✓";color:var(--teal);font-weight:900}
 @media (max-width:560px){.vs{gap:8px}.vs>div{padding:12px;font-size:.92rem}}
+
+.split{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+.side{width:100%;max-width:400px;height:auto;justify-self:center}
+.collage{display:block;width:100%;max-width:900px;height:auto;margin:20px auto 0}
+.painrow .quotes{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.chat{display:flex;flex-direction:column;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:30px;padding:18px;max-width:380px;justify-self:center;width:100%;box-shadow:0 14px 28px #4a2c1f26}
+.chat .b{max-width:82%;padding:9px 14px;border-radius:18px;font-size:.95rem;font-weight:700;line-height:1.35}
+.chat .a{background:var(--t3);align-self:flex-start;border-bottom-left-radius:5px}
+.chat .m{background:var(--teal);color:#fff;align-self:flex-end;border-bottom-right-radius:5px}
+@media (max-width:760px){.split{grid-template-columns:1fr}.side{max-width:300px}}
+.tried{max-width:none!important}
 </style>
 
 <header class="hero full">
@@ -171,62 +182,54 @@ ul.chk li{display:flex;gap:10px;font-size:.98rem}ul.chk li::before{content:"✓"
 
 <main class="wrap">
 <section id="examples" class="exsec">
- <h2>Примеры</h2><p class="sub">Листайте: так выглядит готовый результат. Нажмите на страницу, чтобы открыть крупнее.</p>
+ <h2>Примеры</h2><p class="sub">Листайте и нажмите на страницу, чтобы открыть крупнее.</p>
  <div class="tabs" id="ex-tabs"></div>
  <div class="car"><button class="arr l" id="ex-prev" aria-label="Назад">‹</button><div class="track" id="track"></div><button class="arr r" id="ex-next" aria-label="Вперёд">›</button></div>
 
 </section>
-<section><h2>Что говорят мамы</h2><div class="quotes"><div class="quote">«Хочу, чтобы он ещё раз поверил в чудо и глаза загорелись».</div><div class="quote">«Подарок куплен, а волшебства нет».</div><div class="quote">«Мои „веди себя хорошо“ он уже не слышит. Пусть скажет кто-то другой».</div><div class="quote">«Хочу, чтобы он услышал, что я им горжусь».</div><div class="quote">«Шаблонное письмо он раскусит: там ничего про него».</div></div></section>
+<section><h2>Что говорят мамы</h2><div class="painrow"><div class="quotes"><div class="quote">«Хочу, чтобы он ещё раз поверил в чудо и глаза загорелись».</div><div class="quote">«Подарок куплен, а волшебства нет».</div><div class="quote">«Мои „веди себя хорошо“ он уже не слышит. Пусть скажет кто-то другой».</div><div class="quote">«Хочу, чтобы он услышал, что я им горжусь».</div><div class="quote">«Шаблонное письмо он раскусит: там ничего про него».</div></div></div></section>
 <section id="tried">
- <div class="eyebrow">Вы уже пробовали</div><h2 style="margin-top:8px">Всё это уже было</h2>
+ <div class="split"><div><div class="eyebrow">Вы уже пробовали</div><h2 style="margin-top:8px">Всё это уже было</h2>
  <ul class="tried"><li>Вписывали имя в скачанный шаблон</li><li>Писали письмо сами, а ребёнок узнавал почерк</li><li>Просили ИИ и получали приторный общий текст</li><li>Заказывали письмо по почте или видеопоздравление</li></ul>
- <p class="sub tend">Всё это красиво, но написано про любого ребёнка сразу, поэтому теперь хочется письма, где есть то, что ваш ребёнок сделал сам.</p>
+ <p class="tend">Всё это красиво, но написано про любого ребёнка сразу, поэтому теперь хочется письма, где есть то, что ваш ребёнок сделал сам.</p></div>
+ <img class="side" src="art/sofa.webp" alt=""></div>
 </section>
 <section id="fresh">
  <div class="eyebrow">А здесь по-другому</div><h2 style="margin-top:8px">Совсем другой подход</h2>
+ <img class="collage" src="art/collage_ded.webp" alt="">
  <div class="frgrid"><div class="fr"><h3>Грамота не за пятёрки</h3><p>За то, что засыпал в своей комнате, делился и не сдавался.</p></div><div class="fr"><h3>Совет без угроз</h3><p>Вместо «а то не принесу подарок» в письме поддержка и одна маленькая просьба.</p></div><div class="fr"><h3>Выбор отправителя</h3><p>Дед Мороз, Санта-Клаус, Чысхаан или другой герой.</p></div><div class="fr"><h3>Письма не только детям</h3><p>Бабушке, мужу, коллеге: письмо от волшебного героя о том, что в человеке хорошего.</p></div><div class="fr"><h3>Хватает бесплатной версии</h3><p>Письмо и грамоту обычно можно успеть сделать в бесплатном ChatGPT или Gemini.</p></div></div>
 </section>
 </main>
 
 <div class="full alt"><div class="wrap"><section>
  <h2>Как это работает</h2>
- <p class="sub">Вы получаете ИИ-ассистента вместе с обучением: инструкция покажет, как им пользоваться. Отправляете файл в чат с ИИ и отвечаете на вопросы. Придумывать запросы не нужно.</p>
- <ol class="steps"><li><span>Выбираете, от кого письмо: Дед Мороз, Санта-Клаус, Чысхаан…</span></li><li><span>Рассказываете о ребёнке, добрых делах и мечте</span></li><li><span>Присылаете фото</span></li><li><span>Получаете письмо и грамоту</span></li></ol>
+ <div class="split"><ol class="steps"><li><span>Выбираете, от кого письмо: Дед Мороз, Санта-Клаус, Чысхаан…</span></li><li><span>Рассказываете о ребёнке, добрых делах и мечте</span></li><li><span>Присылаете фото</span></li><li><span>Получаете письмо и грамоту</span></li></ol><div class="chat"><div class="b a">От кого будет письмо?</div><div class="b m">От Деда Мороза</div><div class="b a">Какие добрые дела и мечта у ребёнка?</div><div class="b m">Помогал бабушке, мечтает о щенке</div><div class="b a">Письмо и грамота готовы</div></div></div>
 </section></div></div>
 
 <main class="wrap">
 <section id="vs">
  <h2>Чем это отличается от обычного запроса</h2>
- <p class="sub">Можно просто попросить ChatGPT или Gemini. Вот в чём на самом деле разница, когда есть ИИ-ассистент:</p>
+ 
  <div class="vs">
   <div class="vh a">Обычный запрос в чате</div><div class="vh b">С ИИ-ассистентом</div>
   <div class="va">Нужно самой придумать запрос и вспомнить, что уточнить</div><div class="vb">Ассистент сам задаёт вопросы: кто, для кого, повод, язык, стиль</div>
   <div class="va">Общий текст, в котором ничего про вашу семью</div><div class="vb">Ваши детали попадают в результат</div>
   <div class="va">Чтобы что-то поправить, нужно снова писать запрос</div><div class="vb">Перед сборкой ассистент спрашивает, что поправить</div>
-  <div class="va">В итоге длинная переписка в чате</div><div class="vb">Готовый PDF, который можно открыть с телефона и отправить</div>
  </div>
 </section>
 <section id="gets">
  <div class="two">
   <div class="box"><h3>Что входит в 990 ₽</h3><ul class="chk"><li>ИИ-ассистент: файл, который вы отправляете в чат ChatGPT или Gemini</li><li>Обучающая инструкция: как им пользоваться</li><li>Доступ в телеграм-канал, где лежат инструкция и файл</li><li>Столько писем, сколько захотите*</li></ul><p class="fine" style="margin-top:8px">* С платной подпиской на ChatGPT или Gemini.</p></div>
-  <div class="box"><h3>Честно до покупки</h3><ul class="chk"><li>Бесплатные версии ChatGPT и Gemini тоже работают, но лимит может закончиться раньше, чем соберётся готовый файл. Первые страницы при этом видно. С платной подпиской лимита нет, я подскажу, где выгодно её купить.</li><li>Фотография загружается в ваш чат с ChatGPT или Gemini, то есть в сторонний сервис. Мне фотографии не передаются, а загружать ли фото ребёнка, решаете вы.</li><li>На редком языке, например на якутском, бывают ошибки в словах. Перед сборкой есть шаг, где вы их исправляете.</li><li>Распечатать письмо и грамоту можно дома или в типографии, печать в стоимость не входит.</li></ul></div>
+  <div class="box"><h3>Честно до покупки</h3><ul class="chk"><li>Бесплатные версии ChatGPT и Gemini тоже работают, но лимит может закончиться раньше, чем соберётся готовый файл. Первые страницы при этом видно. С платной подпиской лимита нет.</li><li>Фотография загружается в ваш чат с ChatGPT или Gemini, то есть в сторонний сервис. Мне фотографии не передаются, а загружать ли фото ребёнка, решаете вы.</li><li>На редком языке, например на якутском, бывают ошибки в словах. Перед сборкой есть шаг, где вы их исправляете.</li><li>Распечатать письмо и грамоту можно дома или в типографии, печать в стоимость не входит.</li></ul></div>
  </div>
- <div class="box bonusbox"><div class="eyebrow">Бонусы</div><h3>В подарок к покупке</h3><ul class="chk"><li>Flow от Google: где самим делать сколько угодно картинок</li><li>Календарь поводов на 2027 год: когда делать открытку, письмо, календарь и сказку (PDF)</li><li>Как печатать: бумага, настройки, типография (PDF)</li><li>50 готовых тем для сказок и раскрасок (PDF)</li><li>Подсказка, где выгодно купить подписку на ChatGPT или Gemini</li></ul></div>
+ <div class="box bonusbox"><div class="eyebrow">Бонусы</div><h3>В подарок к покупке</h3><ul class="chk"><li>Секретный бонус: где самим делать сколько угодно картинок</li><li>Календарь поводов на 2027 год: когда делать открытку, письмо, календарь и сказку</li><li>Как печатать: бумага, настройки, типография</li><li>50 готовых тем для сказок и раскрасок</li><li>Подсказка, где выгодно купить подписку на ChatGPT или Gemini</li></ul></div>
 </section>
 <section style="padding-block:clamp(24px,4vw,48px) 0"><div class="band"><div class="feat">
  <div><b>Любой язык</b><span>картинки подстраиваются</span></div>
  <div><b>Любой стиль</b><span>Дисней, аниме, акварель</span></div>
  <div><b>Любое количество</b><span>хоть каждый день*</span></div>
  <div><b>Готовый PDF</b><span>читать с телефона или печатать</span></div>
-</div></div></section>
-<section>
- <h2>На любом языке, в любом стиле и сколько хотите</h2>
- <div class="three">
-  <div class="box"><h3>Язык</h3><p class="sub">Письма и грамоты делаются на любом языке, и картинки подстраиваются под него. На якутском это якутская природа, орнаменты и национальная одежда.</p></div>
-  <div class="box"><h3>Стиль картинок</h3><p class="sub">Любой: Дисней, Пиксар, мягкое аниме, цветные карандаши, акварель, пластилин и другие.</p></div>
-  <div class="box"><h3>Сколько хотите</h3><p class="sub">Делайте столько писем, сколько захочется, хоть каждый день.*</p><p class="fine" style="margin-top:8px">* Возможно с платной подпиской на ChatGPT или Gemini.</p></div>
- </div>
-</section>
+</div><p style="margin-top:14px;font-size:.85rem;opacity:.9;text-align:center">* Возможно с платной подпиской на ChatGPT или Gemini.</p></div></section>
 
 <section>
  <div class="gift">
@@ -320,7 +323,7 @@ ul.chk li{display:flex;gap:10px;font-size:.98rem}ul.chk li::before{content:"✓"
  <h2>В каком чате работает</h2>
  <p class="sub">ИИ-ассистенты работают в этих чатах:</p>
  <div style="margin-top:12px"><span class="chip">ChatGPT</span><span class="chip">Gemini</span></div>
- <div class="note">Бесплатные версии ChatGPT и Gemini тоже можно использовать и посмотреть, как всё работает, но всё упрётся в лимиты бесплатного тарифа. Если захочется делать больше, понадобится платная подписка. Я подскажу, где выгодно её купить.</div>
+ <div class="note">Бесплатные версии тоже подойдут, чтобы посмотреть, как всё работает.</div>
 </section>
 <section id="faq">
  <h2>Частые вопросы</h2>
