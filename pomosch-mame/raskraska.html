@@ -135,6 +135,22 @@ dialog::backdrop{background:#2b1a2ecc}
 .lbx{width:min(760px,calc(100vw - 16px))}.lbx img{display:block;width:100%;height:auto;border-radius:16px;max-height:calc(100vh - 60px);object-fit:contain}
 @media (max-width:760px){.slide{flex-basis:72%}.arr{display:none}}
 @media (prefers-reduced-motion:reduce){.stage .ph{transition:none}}
+
+.tried{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:10px;max-width:720px}
+.tried li{background:var(--t2);border-radius:18px;padding:14px 18px;font-weight:700;display:flex;gap:12px}
+.tried li::before{content:"✓";color:var(--coral);font-weight:900}
+.tend{font-weight:700;color:var(--fg);font-size:1.15rem;margin-top:20px}
+.frgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}
+.fr{border-radius:24px;padding:20px;background:var(--t3)}
+.fr:nth-child(4n+2){background:var(--t5)}.fr:nth-child(4n+3){background:var(--t4)}.fr:nth-child(4n+4){background:var(--t1)}
+.fr p{margin-top:8px;color:var(--fg);font-size:.98rem}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.vs>div{padding:14px 18px;border-radius:16px}
+.vh{font-weight:900}.vh.a{background:var(--line)}.vh.b{background:var(--teal);color:#fff}
+.va{background:var(--card);border:2px solid var(--line);color:var(--muted)}.vb{background:var(--t3);font-weight:700}
+ul.chk{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+ul.chk li{display:flex;gap:10px;font-size:.98rem}ul.chk li::before{content:"✓";color:var(--teal);font-weight:900}
+@media (max-width:560px){.vs{gap:8px}.vs>div{padding:12px;font-size:.92rem}}
 </style>
 
 <header class="hero full">
@@ -144,8 +160,8 @@ dialog::backdrop{background:#2b1a2ecc}
  <div class="pagename"><i></i>ИИ-ассистент по раскраскам</div>
  <div class="cols">
   <div>
-   <h1>Вместе с ребёнком вы создаёте раскраску, где главный герой <span class="hl">он сам</span></h1>
-   <p class="lead">Выберите тему, отправьте фото, и ИИ-ассистент соберёт книгу-раскраску в PDF. Печатайте дома и раскрашивайте.</p>
+   <h1>Раскраска, где ребёнок раскрашивает <span class="hl">свою жизнь</span></h1>
+   <p class="lead">Выберите тему, отправьте фото, и ИИ-ассистент соберёт книгу-раскраску в PDF. В ней ребёнок, его питомец и друг, которого он придумал сам.</p>
    <div class="btns"><a class="btn buy" href="https://payform.ru/74daOSD/" target="_blank" rel="noopener">Купить за 990 ₽</a></div>
   </div>
   <img class="heroart" src="art/coloring.webp" alt="">
@@ -159,7 +175,16 @@ dialog::backdrop{background:#2b1a2ecc}
  <div class="car"><button class="arr l" id="ex-prev" aria-label="Назад">‹</button><div class="track" id="track"></div><button class="arr r" id="ex-next" aria-label="Вперёд">›</button></div>
 
 </section>
-<section><div class="eyebrow">Знакомо?</div><h2 style="margin-top:8px">Что говорят мамы</h2><div class="quotes"><div class="quote">«Скачанные раскраски скучные, ребёнок бросает на второй странице».</div><div class="quote">«Хочется занять его чем-то своим, а не очередным мультиком».</div></div></section>
+<section><div class="eyebrow">Знакомо?</div><h2 style="margin-top:8px">Что говорят мамы</h2><div class="quotes"><div class="quote">«Мне нужно хоть полчаса, чтобы он занялся сам и без телефона».</div><div class="quote">«Покупные раскраски бросает на третьей странице».</div><div class="quote">«Вот бы там был он сам, наш кот и его выдуманный друг».</div><div class="quote">«Хочу подарить что-то личное, а не очередную игрушку».</div><div class="quote">«Скачивать и распечатывать раскраски из интернета надоело».</div></div></section>
+<section id="tried">
+ <div class="eyebrow">Вы уже пробовали</div><h2 style="margin-top:8px">Всё это уже было</h2>
+ <ul class="tried"><li>Раскраски с героями мультиков из магазина</li><li>Бесплатные раскраски из интернета для печати</li><li>Приложения «фото в раскраску»</li><li>Наборы «100 страниц для скачивания»</li></ul>
+ <p class="sub tend">Всё это быстро заканчивается. Теперь хочется раскраски, в которой всё про вашу семью и которую хочется раскрашивать.</p>
+</section>
+<section id="fresh">
+ <div class="eyebrow">А здесь по-другому</div><h2 style="margin-top:8px">Совсем другой подход</h2>
+ <div class="frgrid"><div class="fr"><h3>Придумай, кто пойдёт с тобой</h3><p>Ребёнок выбирает нового героя, и тот появляется на страницах.</p></div><div class="fr"><h3>Наши выходные в раскраске</h3><p>Дача, поездка, день рождения по вашим семейным фотографиям.</p></div><div class="fr"><h3>Раскрашиваем вместе</h3><p>Одну страницу ребёнок, другую вы.</p></div><div class="fr"><h3>Развлечение на праздник</h3><p>Каждому гостю по странице с именинником.</p></div><div class="fr"><h3>Печать на вашем принтере</h3><p>Чёткие линии и крупные детали, чтобы удобно было детской руке.</p></div></div>
+</section>
 </main>
 
 <div class="full alt"><div class="wrap"><section>
@@ -169,6 +194,23 @@ dialog::backdrop{background:#2b1a2ecc}
 </section></div></div>
 
 <main class="wrap">
+<section id="vs">
+ <h2>Чем это отличается от обычного запроса</h2>
+ <p class="sub">Можно просто попросить ChatGPT или Gemini. Вот в чём разница, когда есть ИИ-ассистент:</p>
+ <div class="vs">
+  <div class="vh a">Обычный запрос в чате</div><div class="vh b">С ИИ-ассистентом</div>
+  <div class="va">Нужно самой придумать запрос и вспомнить, что уточнить</div><div class="vb">Ассистент сам задаёт вопросы: кто, для кого, повод, язык, стиль</div>
+  <div class="va">Общий текст, в котором ничего про вашу семью</div><div class="vb">Ваши детали попадают в результат</div>
+  <div class="va">Чтобы что-то поправить, нужно снова писать запрос</div><div class="vb">Перед сборкой ассистент спрашивает, что поправить</div>
+  <div class="va">В итоге длинная переписка в чате</div><div class="vb">Готовый PDF, который можно открыть с телефона и отправить</div>
+ </div>
+</section>
+<section id="gets">
+ <div class="two">
+  <div class="box"><h3>Что входит в 990 ₽</h3><ul class="chk"><li>ИИ-ассистент: файл, который вы отправляете в чат ChatGPT или Gemini</li><li>Обучающая инструкция: как им пользоваться</li><li>Доступ в телеграм-канал, где лежат инструкция и файл</li><li>Столько раскрасок, сколько захотите*</li></ul><p class="fine" style="margin-top:8px">* С платной подпиской на ChatGPT или Gemini.</p></div>
+  <div class="box"><h3>Честно до покупки</h3><ul class="chk"><li>Бесплатные версии ChatGPT и Gemini тоже работают, но лимит может закончиться раньше, чем соберётся готовый файл. Первые страницы при этом видно. С платной подпиской лимита нет, я подскажу, где выгодно её купить.</li><li>Фотография загружается в ваш чат с ChatGPT или Gemini, то есть в сторонний сервис. Мне фотографии не передаются, а загружать ли фото ребёнка, решаете вы.</li><li>На редком языке, например на якутском, бывают ошибки в словах. Перед сборкой есть шаг, где вы их исправляете.</li><li>Печать не входит в стоимость: распечатать PDF можно дома на обычном принтере или в типографии.</li></ul></div>
+ </div>
+</section>
 <section style="padding-block:clamp(24px,4vw,48px) 0"><div class="band"><div class="feat">
  <div><b>Любой язык</b><span>картинки подстраиваются</span></div>
  <div><b>Любой стиль</b><span>Дисней, аниме, акварель</span></div>
