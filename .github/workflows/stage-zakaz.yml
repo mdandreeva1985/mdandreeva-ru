@@ -1,0 +1,35 @@
+name: Stage the zakaz storefront
+on:
+  push:
+    branches: [zakaz-staging]
+    paths:
+      - '.github/workflows/stage-zakaz.yml'
+permissions:
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify the bundle and stage only zakaz
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp -d)
+          curl --fail --silent --show-error --location --retry 2 -o "$tmp/shop.zip" https://github.com/mdandreeva1985/mdandreeva-ru/releases/download/zakaz-assets-import/volshebnaya-masterskaya-s-kalendarjami.zip
+          echo "84a81fca6e3369f800c4db2b6391d9154514e31411d4c3d068859597dd61cf49  $tmp/shop.zip" | sha256sum --check
+          git fetch origin main
+          git switch -c zakaz-publication origin/main
+          test ! -e zakaz
+          mkdir zakaz
+          unzip -q "$tmp/shop.zip" -d zakaz
+          test -f zakaz/index.html
+          test "$(find zakaz -type f | wc -l)" -eq 372
+          test "$(find zakaz/img/calendar-samples -name '*.webp' | wc -l)" -eq 56
+          git add -- zakaz
+          test -z "$(git diff --cached --name-only -- . ':(exclude)zakaz/**')"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Add the workshop storefront under /zakaz/'
+          git push origin HEAD:refs/heads/zakaz-publication
